@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Activo | Bienestar y Deporte Universitario</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-content">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">CA</span>
+        <div>
+          <h1>Campus Activo</h1>
+          <p class="subtitle">Plataforma Universitaria de Deporte y Bienestar</p>
+        </div>
+      </div>
+
+      <nav class="role-nav" role="tablist" aria-label="Selector de perfil de usuario">
+        <button class="role-tab active" role="tab" aria-selected="true" aria-controls="view-estudiantes" id="tab-estudiantes" data-target="view-estudiantes">
+          Estudiantes
+        </button>
+        <button class="role-tab" role="tab" aria-selected="false" aria-controls="view-deportistas" id="tab-deportistas" data-target="view-deportistas">
+          Deportistas
+        </button>
+        <button class="role-tab" role="tab" aria-selected="false" aria-controls="view-entrenadores" id="tab-entrenadores" data-target="view-entrenadores">
+          Entrenadores
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Barra de privacidad y control de IA -->
+    <aside class="privacy-bar" aria-label="Control de privacidad e inteligencia artificial">
+      <div class="privacy-info">
+        <strong>Control de Asistencia Inteligente:</strong> Tú decides cuándo activar las sugerencias personalizadas. Ningún cambio se aplica sin tu confirmación.
+      </div>
+      <label class="toggle-control">
+        <input type="checkbox" id="ai-master-toggle" checked>
+        <span>Sugerencias IA activas</span>
+      </label>
+    </aside>
+
+    <!-- =========================================================
+         VISTA 1: ESTUDIANTES UNIVERSITARIOS
+    ========================================================= -->
+    <section id="view-estudiantes" class="role-view active" role="tabpanel" aria-labelledby="tab-estudiantes">
+      <div class="view-header">
+        <div>
+          <h2>Panel del Estudiante</h2>
+          <p>Encuentra actividades compatibles con tus clases, únete a grupos y suma puntos.</p>
+        </div>
+        <div class="kpi-pill" aria-live="polite">
+          <span>Puntos Campus:</span>
+          <strong id="student-points">120 pts</strong>
+        </div>
+      </div>
+
+      <!-- Módulo IA Estudiantes -->
+      <article class="card ai-card" id="ai-box-estudiantes" aria-label="Recomendación inteligente de horario">
+        <div class="card-header">
+          <span class="badge badge-ai">Asistente IA de Horarios</span>
+          <small>Basado en tus ventanas libres detectadas (13:00 - 15:00)</small>
+        </div>
+        <div id="ai-content-estudiantes">
+          <p class="ai-suggestion-text" id="ai-text-estudiantes">
+            Tienes un bloque libre hoy a las <strong>13:30</strong>. Te sugerimos <strong>Funcional Express (45 min)</strong> en la Cancha Norte para sumar +30 pts sin cruzarse con tus clases.
+          </p>
+          <div class="ai-edit-area hidden" id="ai-edit-estudiantes">
+            <label for="ai-select-estudiantes">Elige otro horario preferido:</label>
+            <select id="ai-select-estudiantes">
+              <option value="Funcional Express - 13:30 (Cancha Norte)">13:30 - Cancha Norte</option>
+              <option value="Tenis de Mesa - 16:00 (Sala Recreativa)">16:00 - Sala Recreativa</option>
+              <option value="Yoga Activo - 08:30 (Pabellón B)">08:30 - Pabellón B</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" id="ai-save-estudiantes">Confirmar cambio</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary btn-sm" data-ai-action="accept" data-role="estudiantes">Aceptar sugerencia</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-ai-action="modify" data-role="estudiantes">Modificar</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-ai-action="reject" data-role="estudiantes">Rechazar</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="dashboard-grid">
+        <!-- Columna 1: Actividades por horario -->
+        <article class="card">
+          <div class="card-header">
+            <h3>Actividades Disponibles</h3>
+            <label for="filter-schedule" class="sr-only">Filtrar por franja horaria</label>
+            <select id="filter-schedule" class="compact-select">
+              <option value="all">Todos los horarios</option>
+              <option value="manana">Mañana (08:00 - 12:00)</option>
+              <option value="tarde">Tarde (12:00 - 18:00)</option>
+            </select>
+          </div>
+          <div id="activities-list" class="item-list"></div>
+        </article>
+
+        <!-- Columna 2: Compañeros y Recompensas -->
+        <div class="stack-column">
+          <article class="card">
+            <div class="card-header">
+              <h3>Encuentra Compañeros</h3>
+              <span class="badge badge-neutral">Grupos abiertos</span>
+            </div>
+            <div id="buddies-list" class="item-list"></div>
+            <form id="new-buddy-form" class="inline-form" aria-label="Crear solicitud de compañero">
+              <input type="text" id="buddy-sport" placeholder="Deporte (ej. Running 5K)" required aria-label="Deporte">
+              <input type="text" id="buddy-time" placeholder="Horario (ej. Jueves 17:00)" required aria-label="Horario">
+              <button type="submit" class="btn btn-secondary btn-sm">Publicar</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>Meta de Recompensas</h3>
+              <span id="reward-status-text">120 / 200 pts</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuenow="120" aria-valuemin="0" aria-valuemax="200" id="reward-progress-bar">
+              <div class="progress-fill" id="reward-progress-fill" style="width: 60%;"></div>
+            </div>
+            <p class="helper-text">Al llegar a 200 pts desbloqueas <strong>1 mes gratis de Sala de Musculación</strong>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VISTA 2: DEPORTISTAS UNIVERSITARIOS
+    ========================================================= -->
+    <section id="view-deportistas" class="role-view hidden" role="tabpanel" aria-labelledby="tab-deportistas">
+      <div class="view-header">
+        <div>
+          <h2>Panel del Deportista</h2>
+          <p>Gestiona tus rutinas diarias, monitorea tu progreso físico y reserva espacios.</p>
+        </div>
+        <div class="kpi-pill">
+          <span>Cumplimiento Semanal:</span>
+          <strong id="athlete-completion">67%</strong>
+        </div>
+      </div>
+
+      <!-- Módulo IA Deportistas -->
+      <article class="card ai-card" id="ai-box-deportistas" aria-label="Recomendación inteligente de entrenamiento">
+        <div class="card-header">
+          <span class="badge badge-ai">Coach IA de Carga Física</span>
+          <small>Análisis de tus últimas 4 sesiones</small>
+        </div>
+        <div id="ai-content-deportistas">
+          <p class="ai-suggestion-text" id="ai-text-deportistas">
+            Has acumulado alta carga en tren inferior esta semana. Sugerimos añadir <strong>Movilidad y Recuperación Activa (25 min)</strong> hoy para prevenir fatiga muscular.
+          </p>
+          <div class="ai-edit-area hidden" id="ai-edit-deportistas">
+            <label for="ai-input-deportistas">Personalizar rutina sugerida:</label>
+            <input type="text" id="ai-input-deportistas" value="Movilidad y Recuperación Activa (25 min)">
+            <button type="button" class="btn btn-primary btn-sm" id="ai-save-deportistas">Guardar ajuste</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary btn-sm" data-ai-action="accept" data-role="deportistas">Añadir a mi rutina</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-ai-action="modify" data-role="deportistas">Modificar</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-ai-action="reject" data-role="deportistas">Rechazar</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="dashboard-grid">
+        <!-- Columna 1: Rutinas de entrenamiento -->
+        <article class="card">
+          <div class="card-header">
+            <h3>Mi Rutina de Hoy</h3>
+            <span class="badge badge-neutral" id="routine-counter">2/3 completadas</span>
+          </div>
+          <div id="routines-list" class="item-list"></div>
+          <form id="new-routine-form" class="inline-form" aria-label="Agregar ejercicio a la rutina">
+            <input type="text" id="routine-name" placeholder="Nuevo ejercicio (ej. Sentadillas 4x10)" required aria-label="Nombre del ejercicio">
+            <button type="submit" class="btn btn-primary btn-sm">Agregar</button>
+          </form>
+        </article>
+
+        <!-- Columna 2: Progreso e Instalaciones -->
+        <div class="stack-column">
+          <article class="card">
+            <div class="card-header">
+              <h3>Objetivos y Progreso Físico</h3>
+            </div>
+            <div class="metrics-row">
+              <div class="metric-box">
+                <span class="metric-label">Marca 5K</span>
+                <strong class="metric-value">21:40 min</strong>
+                <small class="metric-delta positive">-35s vs mes anterior</small>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Objetivo Carga</span>
+                <strong class="metric-value">4 / 5 días</strong>
+                <small class="metric-delta">80% completado</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h3>Disponibilidad de Instalaciones</h3>
+              <span class="badge badge-neutral">En tiempo real</span>
+            </div>
+            <div id="facilities-list" class="item-list"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VISTA 3: ENTRENADORES DEPORTIVOS
+    ========================================================= -->
+    <section id="view-entrenadores" class="role-view hidden" role="tabpanel" aria-labelledby="tab-entrenadores">
+      <div class="view-header">
+        <div>
+          <h2>Panel del Entrenador</h2>
+          <p>Planifica sesiones, registra asistencia del plantel y supervisa el rendimiento.</p>
+        </div>
+        <div class="kpi-pill">
+          <span>Asistencia Hoy:</span>
+          <strong id="coach-attendance-rate">75%</strong>
+        </div>
+      </div>
+
+      <!-- Módulo IA Entrenadores -->
+      <article class="card ai-card" id="ai-box-entrenadores" aria-label="Recomendación inteligente para el equipo">
+        <div class="card-header">
+          <span class="badge badge-ai">Asistente IA de Rendimiento</span>
+          <small>Monitoreo del equipo Selección Atletismo</small>
+        </div>
+        <div id="ai-content-entrenadores">
+          <p class="ai-suggestion-text" id="ai-text-entrenadores">
+            2 deportistas presentan índice de fatiga elevado. Se recomienda <strong>reducir el volumen de series de velocidad en 20%</strong> en la sesión de hoy.
+          </p>
+          <div class="ai-edit-area hidden" id="ai-edit-entrenadores">
+            <label for="ai-input-entrenadores">Editar ajuste de sesión:</label>
+            <input type="text" id="ai-input-entrenadores" value="Reducir volumen de velocidad 20% y priorizar técnica">
+            <button type="button" class="btn btn-primary btn-sm" id="ai-save-entrenadores">Aplicar nota</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary btn-sm" data-ai-action="accept" data-role="entrenadores">Aplicar a sesión</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-ai-action="modify" data-role="entrenadores">Modificar</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-ai-action="reject" data-role="entrenadores">Rechazar</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="dashboard-grid">
+        <!-- Columna 1: Sesiones programadas -->
+        <article class="card">
+          <div class="card-header">
+            <h3>Sesiones Programadas</h3>
+          </div>
+          <div id="sessions-list" class="item-list"></div>
+          <form id="new-session-form" class="inline-form" aria-label="Programar nueva sesión">
+            <input type="text" id="session-title" placeholder="Sesión (ej. Táctica Fútbol)" required aria-label="Título de sesión">
+            <input type="text" id="session-slot" placeholder="Día/Hora (ej. Vie 16:00)" required aria-label="Horario de sesión">
+            <button type="submit" class="btn btn-primary btn-sm">Programar</button>
+          </form>
+        </article>
+
+        <!-- Columna 2: Asistencia y Rendimiento -->
+        <article class="card">
+          <div class="card-header">
+            <h3>Asistencia y Rendimiento del Equipo</h3>
+            <span class="badge badge-neutral">Selección Universitaria</span>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Deportista</th>
+                  <th>Rendimiento</th>
+                  <th>Estado</th>
+                  <th>Asistencia Hoy</th>
+                </tr>
+              </thead>
+              <tbody id="roster-table-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Región de retroalimentación accesible -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
